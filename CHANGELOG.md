@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-11-27
+
 ### Added
 
 - `probe`: WAV headers in pure Rust (`wav_header`, `wav_file`, `WavInfo`); `probe::probe` (WAV in Rust, other containers through ffprobe), `parse_ffprobe`, `MediaInfo`, `VideoStream`, `AudioStream`.
