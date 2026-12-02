@@ -106,7 +106,7 @@ checksum = "d992e0222b1393985bf444eac66afc8fda8d2227bc274a76ce9b7cc53189145e"
 
 [[package]]
 name = "weirdnet-media"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "libc",
  "serde",

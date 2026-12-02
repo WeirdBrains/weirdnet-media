@@ -2,6 +2,14 @@
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-02
+
+### Added
+
+- `waveform`: an immutable `f32` `Waveform` (clones share the samples) with gain, fades, peak and RMS normalise, a peak ceiling, pan, mono and stereo, slicing and `mix`.
+- `Waveform::from_pcm` and `to_pcm`, lossless for every `i16`; `from_wav` (8 to 32-bit integer, 32 and 64-bit float) and `to_wav` (16-bit, 24-bit, 32-bit float).
+- A dependency on `weirdnet-dsp` 0.1 for the fades and level maths.
+
 ## [0.1.0] - 2026-11-27
 
 ### Added
