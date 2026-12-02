@@ -2,6 +2,16 @@
 
 Running log for [weirdnet-media](https://github.com/WeirdBrains/weirdnet-media), newest first. Shared rules: the collective `AGENTS.md` and this repo's [AGENTS.md](AGENTS.md).
 
+## 2026-12-02: released 0.2.0
+
+What changed: the `waveform` module below, released as 0.2.0 (a new public module, so a minor bump) with `scripts/weirdnet-release/run`. Release commit [`22d17f7`](https://github.com/WeirdBrains/weirdnet-media/commit/22d17f745e6e1e3efeabdbeb4fb9cd9ff9984f8e), tag [`v0.2.0`](https://github.com/WeirdBrains/weirdnet-media/releases/tag/v0.2.0), on [crates.io](https://crates.io/crates/weirdnet-media/0.2.0) and [docs.rs](https://docs.rs/weirdnet-media/0.2.0).
+
+Checks run: CI on the commit before the release (green on Linux with ffmpeg, macOS and Windows), the release tool's checks (fmt, clippy `-D warnings`, tests, docs), `cargo publish` verification.
+
+Not tested: as in the entry below.
+
+What's left and next: nothing for this release. [weirdnet-audio-plugin](https://github.com/WeirdBrains/weirdnet-audio-plugin) and [weirdnet-audio-engine](https://github.com/WeirdBrains/weirdnet-audio-engine) depend on it.
+
 ## 2026-12-02: the `waveform` module
 
 What changed: a new `waveform` module, an immutable `f32` `Waveform` (clones share the samples) with gain, fades, normalise, a peak ceiling, pan, mono and stereo, slicing, `mix`, lossless conversion to and from `Pcm`, and WAV read (8 to 32-bit integer, 32 and 64-bit float) and write (16-bit, 24-bit, 32-bit float). It is additive: `Pcm`, `encode_wav` and `decode_wav` are untouched. It brings one dependency, [weirdnet-dsp](https://github.com/WeirdBrains/weirdnet-dsp) 0.1 (biquads, fades, level maths; no dependencies of its own). The code was written and tested in an app first (the audio crates [weirdnet-audio-plugin](https://github.com/WeirdBrains/weirdnet-audio-plugin) and [weirdnet-audio-engine](https://github.com/WeirdBrains/weirdnet-audio-engine) build on it) and moved here as 42 unit tests plus a doc example.
