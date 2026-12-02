@@ -8,9 +8,11 @@ What changed: a new `waveform` module, an immutable `f32` `Waveform` (clones sha
 
 Checks run: `cargo fmt --check`, `cargo clippy --all-targets -D warnings`, `cargo test` (the 42 new unit tests and the existing suites, including the real-ffmpeg tests), `cargo doc --no-deps` with `-D warnings`. The all-`i16` round trip, the interop with `encode_wav` and `decode_wav` in both directions, and bit-flip and truncation fuzzing of the WAV reader (must never panic) are among the new tests.
 
+Also changed: releasing moved from the Python `scripts/weirdnet_release.py` to the vendored Rust `scripts/weirdnet-release/` (helpers 0.5.1), as the collective rules ask; CI runs its `validate`.
+
 Not tested: the new module on Windows and macOS beyond CI; no listening tests.
 
-What's left and next: release 0.2.0 with `scripts/weirdnet_release.py` once CI is green.
+What's left and next: release 0.2.0 with `scripts/weirdnet-release/run` once CI is green.
 
 ## 2026-11-27: released 0.1.0
 

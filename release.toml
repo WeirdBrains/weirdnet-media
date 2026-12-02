@@ -1,7 +1,7 @@
-# weirdnet-media release config for weirdnet-project-helpers (scripts/weirdnet_release.py).
-# Usage: python3 scripts/weirdnet_release.py [--patch|--major|--version X.Y.Z] [--dry-run]
-# Notes come from CHANGELOG.md `## [Unreleased]`; a message is optional.
-helpers = "0.4.2"
+# weirdnet-media release config for weirdnet-project-helpers (the vendored Rust tool, scripts/weirdnet-release/).
+# Usage: scripts/weirdnet-release/run [--patch|--major|--version X.Y.Z] [--dry-run] ["Title" ...]
+# Notes come from the messages and CHANGELOG.md `## [Unreleased]`.
+helpers = "0.5.1"
 project = "weirdnet-media"
 next = ["docs.rs builds https://docs.rs/weirdnet-media/{version} from the crates.io upload"]
 

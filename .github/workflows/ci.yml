@@ -28,4 +28,11 @@ jobs:
           RUSTDOCFLAGS: -D warnings
       - run: cargo package --locked
       - if: runner.os == 'Linux'
-        run: python3 scripts/weirdnet_release.py validate
+        uses: actions/cache@v4
+        with:
+          path: scripts/weirdnet-release/target
+          key: weirdnet-release-${{ hashFiles('scripts/weirdnet-release/Cargo.lock') }}
+      - if: runner.os == 'Linux'
+        run: scripts/weirdnet-release/run validate
+        env:
+          CARGO_TARGET_DIR: scripts/weirdnet-release/target
