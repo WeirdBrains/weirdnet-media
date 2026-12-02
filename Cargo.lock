@@ -99,12 +99,19 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "a2c754d6c33795a1c324727428e5a7dedb5b06195f9890bdbcba760d3e246563"
 
 [[package]]
+name = "weirdnet-dsp"
+version = "0.1.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "d992e0222b1393985bf444eac66afc8fda8d2227bc274a76ce9b7cc53189145e"
+
+[[package]]
 name = "weirdnet-media"
 version = "0.1.0"
 dependencies = [
  "libc",
  "serde",
  "serde_json",
+ "weirdnet-dsp",
 ]
 
 [[package]]

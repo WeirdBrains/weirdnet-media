@@ -15,6 +15,8 @@
 //!   trait, with [`ffmpeg::FakeRunner`] for tests without ffmpeg.
 //! - [`audio`]: normalization to 16 kHz mono WAV, soundtrack extraction and encoding through the
 //!   runner.
+//! - [`waveform`]: an immutable `f32` [`waveform::Waveform`] (shared samples) with gain, fades, normalise, pan, mix and WAV
+//!   read and write at 8 to 32 bits, converting to and from [`pcm::Pcm`] without loss.
 //! - [`video`]: video probing, frame planning (uniform, scene, hybrid, keyframes, intervals),
 //!   frame and thumbnail extraction, and clips, behind [`video::FrameSource`] with
 //!   [`video::FakeSource`] for tests.
@@ -33,5 +35,6 @@ pub mod subtitles;
 pub mod transcribe;
 pub mod vad;
 pub mod video;
+pub mod waveform;
 
 pub use error::{MediaError, Result};

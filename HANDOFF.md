@@ -2,6 +2,16 @@
 
 Running log for [weirdnet-media](https://github.com/WeirdBrains/weirdnet-media), newest first. Shared rules: the collective `AGENTS.md` and this repo's [AGENTS.md](AGENTS.md).
 
+## 2026-12-02: the `waveform` module
+
+What changed: a new `waveform` module, an immutable `f32` `Waveform` (clones share the samples) with gain, fades, normalise, a peak ceiling, pan, mono and stereo, slicing, `mix`, lossless conversion to and from `Pcm`, and WAV read (8 to 32-bit integer, 32 and 64-bit float) and write (16-bit, 24-bit, 32-bit float). It is additive: `Pcm`, `encode_wav` and `decode_wav` are untouched. It brings one dependency, [weirdnet-dsp](https://github.com/WeirdBrains/weirdnet-dsp) 0.1 (biquads, fades, level maths; no dependencies of its own). The code was written and tested in an app first (the audio crates [weirdnet-audio-plugin](https://github.com/WeirdBrains/weirdnet-audio-plugin) and [weirdnet-audio-engine](https://github.com/WeirdBrains/weirdnet-audio-engine) build on it) and moved here as 42 unit tests plus a doc example.
+
+Checks run: `cargo fmt --check`, `cargo clippy --all-targets -D warnings`, `cargo test` (the 42 new unit tests and the existing suites, including the real-ffmpeg tests), `cargo doc --no-deps` with `-D warnings`. The all-`i16` round trip, the interop with `encode_wav` and `decode_wav` in both directions, and bit-flip and truncation fuzzing of the WAV reader (must never panic) are among the new tests.
+
+Not tested: the new module on Windows and macOS beyond CI; no listening tests.
+
+What's left and next: release 0.2.0 with `scripts/weirdnet_release.py` once CI is green.
+
 ## 2026-11-27: released 0.1.0
 
 What changed: a Windows clippy fix (no unused `mut` in `PrivateDir`, [`a4f9b8a`](https://github.com/WeirdBrains/weirdnet-media/commit/a4f9b8a918b2216b760ceea8e5274d88593a7113)), then the first release with `scripts/weirdnet_release.py --first`. Release commit [`6c02d8a`](https://github.com/WeirdBrains/weirdnet-media/commit/6c02d8ac81fea323c864758f4592e42e94e48a09), tag [`v0.1.0`](https://github.com/WeirdBrains/weirdnet-media/releases/tag/v0.1.0), on [crates.io](https://crates.io/crates/weirdnet-media/0.1.0) and [docs.rs](https://docs.rs/weirdnet-media/0.1.0). The [site page](https://net.weirdbrains.com/crates/media) was added in [weirdnet-site `0bf1026`](https://github.com/WeirdBrains/weirdnet-site/commit/0bf10265d4bef99831aadc3cee4d1e9266e5b236).

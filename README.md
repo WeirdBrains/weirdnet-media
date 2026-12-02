@@ -40,6 +40,16 @@ already chose or bytes it holds.
 - `audio`: `normalize` / `normalize_pcm` (WAV in Rust, anything else through ffmpeg),
   `extract` (the first audio stream of an audio or video file, `-vn`, a range, bounded output)
   and `encode` to `AudioFormat::{Wav, Mp3, Opus, Flac}`.
+- `waveform`: `Waveform`, an immutable interleaved `f32` buffer whose clones share the samples (so it
+  can be handed to an audio thread), for editing and mixing where `Pcm`'s 16 bits would round every
+  step. Gain (linear and dB), fades (`FadeCurve::{Linear, EqualPower}` from
+  [weirdnet-dsp](https://crates.io/crates/weirdnet-dsp)), peak and RMS normalise, a peak ceiling
+  (gain reduction, not clipping), constant-power pan, mono and stereo, slicing, and `mix` of
+  `MixSource`s with a gain and a start offset (capped at 20 minutes at 48 kHz). `from_pcm` and
+  `to_pcm` convert to and from `Pcm`; every `i16` value survives the round trip. `from_wav` reads
+  8, 16, 24 and 32-bit integer and 32 and 64-bit float WAV (extensible headers, any chunk order,
+  streamed sizes, never allocating from a header's claim); `to_wav(WavFormat)` writes 16-bit,
+  24-bit or 32-bit float.
 
 ## Video
 
@@ -77,7 +87,7 @@ beside the executable (or a macOS bundle's `Helpers`), then `PATH`.
 
 ```toml
 [dependencies]
-weirdnet-media = "0.1"
+weirdnet-media = "0.2"
 ```
 
 ```rust
@@ -111,6 +121,17 @@ let plan = TextPlan::text(&chapter, profile.max_input_chars)?;
 let pieces = plan.pieces.iter().map(|p| decode_wav(&synthesize(&p.text)?)).collect::<Result<Vec<_>, _>>()?;
 let audio = concat(&pieces, &plan.default_joins())?;
 std::fs::write("chapter.wav", encode_wav(&audio))?;
+```
+
+Mixing without losing level, then writing a 32-bit float WAV:
+
+```rust
+use weirdnet_media::waveform::{FadeCurve, MixSource, WavFormat, Waveform, mix};
+
+let kick = Waveform::tone(48_000, 60.0, 4_800, 0.8)?.fade_out(2_400, FadeCurve::EqualPower);
+let hat = Waveform::tone(48_000, 8_000.0, 1_200, 0.3)?;
+let bar = mix(&[MixSource::new(&kick), MixSource::new(&hat).with_gain(0.5).at(2_400)])?;
+std::fs::write("bar.wav", bar.normalize_peak(-1.0)?.to_wav(WavFormat::Float32))?;
 ```
 
 Frames for a vision model:
